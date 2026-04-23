@@ -1,0 +1,11 @@
+[Unit]
+Description=Pi storage dashboard snapshot
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/storage_dashboard.sh
+ExecStartPost=/usr/local/bin/ph6_storage_score.py
+ExecStartPost=/usr/local/bin/ph6_storage_score_history.py --record --no-report
+StandardOutput=journal
+StandardError=journal

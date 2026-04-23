@@ -1,0 +1,10 @@
+[Unit]
+Description=Pi storage dashboard — 30-minute snapshot
+
+[Timer]
+OnCalendar=*:0/30
+Persistent=true
+AccuracySec=60
+
+[Install]
+WantedBy=timers.target
